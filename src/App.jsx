@@ -4,6 +4,7 @@ import reactLogo from './assets/react.svg'
 import viteLogo from './assets/vite.svg'
 import './App.css'
 import BasicTextFields from './Componenets/TextFeild'
+import Skeleton from '@mui/material/Skeleton';
 import LocationPinIcon from '@mui/icons-material/LocationPin';
 import axios, { Axios } from 'axios'
 import CloudIcon from '@mui/icons-material/Cloud';
@@ -17,6 +18,7 @@ function App() {
   const [temp,setTemp]=useState()
   const[minMaxTemp,setminMaxTemp]=useState({})
   const [icon, setIcon] = useState("");
+  const [loading,setLoading]=useState(true)
 const now = new Date();
 // ISO format (YYYY-MM-DD)
 const isoDate = now.toISOString().split('T')[0];
@@ -87,6 +89,7 @@ useEffect(() => {
         })
         .finally(() => {
           console.log("Request completed");
+          setLoading(false)
         });
     },
     (error) => {
@@ -107,6 +110,14 @@ useEffect(() => {
 
 
   return (
+    <>
+{loading ? (
+  <div>
+    <Skeleton variant="text" width={150} height={40} />
+    <Skeleton variant="circular" width={60} height={60} />
+    <Skeleton variant="rectangular" width="100%" height={100} />
+  </div>
+) : (
 
 
   <div style={{
@@ -167,7 +178,8 @@ getWeatherByLocation()  }}>
 </div>
 
   </div>
-  )
+)}
+  </>)
 }
 
 export default App
