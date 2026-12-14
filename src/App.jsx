@@ -125,7 +125,7 @@ margin:"200px"
 }}>
   <Button onClick={()=>{
 getWeatherByLocation()  }}>
-    hello
+    click to get location 
   </Button>
 <div className="card" style={{
   justifySelf:"center"
