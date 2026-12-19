@@ -173,13 +173,15 @@ useEffect(() => {
 />
 </div>
 <div style={{
+  placeSelf:"",
   alignSelf:"center",
-  justifySelf:"center"
+  justifySelf:"center",
+  width:"100px"
 }}>
-  <Button onClick={()=>{
+  <button onClick={()=>{
 getWeatherByLocation()  }}>
     click to get location 
-  </Button>
+  </button>
 {loading ? (
 //   <div
 //   style={{
