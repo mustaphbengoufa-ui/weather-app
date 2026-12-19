@@ -9,6 +9,8 @@ import LocationPinIcon from '@mui/icons-material/LocationPin';
 import axios, { Axios } from 'axios'
 import CloudIcon from '@mui/icons-material/Cloud';
 import Button from '@mui/material/Button'
+import ParticleRays from './Componenets/ParticleRays';
+
   let lat,lon,temp
   let cancelAxios=null 
 
@@ -110,12 +112,150 @@ useEffect(() => {
 
 
   return (
-    <>
+    <div style={{
+      width:"100%",
+
+}}>
+{/* 
+<div style={{ width: '100%', height: '100vh', position: 'absolute',  top:0,right:0}}>
+   <ParticleRays
+  color="#3b82f6"
+    particleColor="#06b6d4"
+    angle={0}
+    spread={0.4}
+    particleCount={18000}
+    sparkle={1}
+    rippleStrength={1}
+    intro
+    intensity={1.35}
+    length={1.8}
+    originX={0.5}
+    rayCount={4}
+    particleSize={0.85}
+    speed={1.65}
+    hoverRadius={0.16}
+    rippleSpeed={1}
+    introDuration={1.6}
+    lightMode={false}
+    style={{
+      zIndex:"-1",
+      width:"100%",
+      height:"100vh"
+    }}
+/>
+</div> */}
+
+<div style={{ width: '100%', height: '100vh', position: 'absolute',  top:0,right:0}}>
+    <ParticleRays
+    color="#3b82f6"
+    particleColor="#06b6d4"
+    angle={54}
+    spread={0.85}
+    particleCount={5000}
+    sparkle={1}
+    rippleStrength={1}
+    intro
+    intensity={1}
+    length={2}
+    originX={0.08}
+    rayCount={9}
+    particleSize={1.35}
+    speed={0.55}
+    hoverRadius={0.16}
+    rippleSpeed={1}
+    introDuration={1.6}
+    lightMode={false}
+    style={{
+      zIndex:"-1",
+      width:"100%",
+      height:"100vh"
+    }}
+/>
+</div>
+<div style={{
+  alignSelf:"center",
+  justifySelf:"center"
+}}>
+  <Button onClick={()=>{
+getWeatherByLocation()  }}>
+    click to get location 
+  </Button>
 {loading ? (
-  <div>
-    <Skeleton variant="text" width={150} height={40} />
-    <Skeleton variant="circular" width={60} height={60} />
-    <Skeleton variant="rectangular" width="100%" height={100} />
+//   <div
+//   style={{
+// margin:"200px"
+// }}>
+//     <Skeleton variant="rectangular"sx={{
+//       width: "350px",
+//   height: "235px",
+//   position: "relative",
+//  background: "radial-gradient(178.94% 106.41% at 26.42% 106.41%, #FFF7B1 0%, rgba(255, 255, 255, 0) 71.88%) , #FFFFFF",
+//   boxShadow:" 0px 155px 62px rgba(0, 0, 0, 0.01), 0px 87px 52px rgba(0, 0, 0, 0.05), 0px 39px 39px rgba(0, 0, 0, 0.09), 0px 10px 21px rgba(0, 0, 0, 0.1), 0px 0px 0px rgba(0, 0, 0, 0.1)",
+//   borderRadius: "23px",
+//   transition: "all 0.8s cubic-bezier(0.15, 0.83, 0.66, 1)",
+//   cursor: "pointer"    }}/>
+//   </div>
+ <div style={{
+margin:"200px"
+}}>
+<div className="card" style={{
+  justifySelf:"center"
+}}>
+ 
+
+  <div className="card-header">
+    <span style={{
+      display:"flex",
+      justifyContent:"space-between",
+    }}><h1 style={{
+      margin:"0",
+      display:"flex",
+      flexDirection:"column",
+      gap:"20px",
+      padding:"0"
+    }}>
+      <Skeleton variant='rectangular' width="200px" height="50px"/>
+      <span style={{
+
+    }}>      <Skeleton variant='rectangular' width="100px" height="20px"/>
+</span></h1>, <br/>
+     {/* <CloudIcon />  */}
+      <Skeleton variant='rectangular' width="100px" height="100px"/>
+
+    </span>
+   
+  </div>
+<div style={{
+  display:"flex",
+  flexDirection:"column",
+  gap:"10px",
+  color:"#82807c"
+}}>
+  <h4 style={{
+    display:"flex"
+  }}>
+    Max temp :  <Skeleton variant='rectangular' width="70px" height="20px"/>
+
+  </h4>
+  <h4 style={{
+    display:"flex"
+  }}>
+    Min temp :<Skeleton variant='rectangular' width="70px" height="20px"/>
+
+  </h4>
+</div >
+<div style={{
+  display:"flex",
+  justifyContent:"space-between",
+  flexDirection:"row",
+}}>
+  <span className="temp">      <Skeleton variant='rectangular' width="50px" height="20px"/>
+</span>
+      <Skeleton variant='rectangular' width="50px" height="20px"/>
+
+</div>
+</div>
+
   </div>
 ) : (
 
@@ -123,10 +263,6 @@ useEffect(() => {
   <div style={{
 margin:"200px"
 }}>
-  <Button onClick={()=>{
-getWeatherByLocation()  }}>
-    click to get location 
-  </Button>
 <div className="card" style={{
   justifySelf:"center"
 }}>
@@ -146,14 +282,7 @@ getWeatherByLocation()  }}>
 
     }}>{isoDate}</span></h1>, <br/>
      {/* <CloudIcon />  */}
-    <img
-    src={`https://openweathermap.org/img/wn/${icon}@2x.png`}
-    alt="weather icon"
-    style={{
-      width:"100px",
-      height:"100px",
-    }}
-  />
+    
     </span>
    
   </div>
@@ -169,17 +298,27 @@ getWeatherByLocation()  }}>
   <h4>
     Min temp :  {minMaxTemp.min}
   </h4>
-</div>
+</div >
+<div style={{
+  display:"flex",
+  justifyContent:"space-between",
+  flexDirection:"row",
+}}>
   <span className="temp">{temp}°</span>
-
-  <div className="temp-scale">
-    <span>Celcius</span>
-  </div>
+<img
+    src={`https://openweathermap.org/img/wn/${icon}@2x.png`}
+    alt="weather icon"
+    style={{
+      width:"100px",
+      height:"100px",
+    }}
+  />
+</div>
 </div>
 
   </div>
-)}
-  </>)
+)}</div>
+  </div>)
 }
 
 export default App
