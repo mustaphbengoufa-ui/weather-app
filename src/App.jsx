@@ -113,7 +113,10 @@ useEffect(() => {
 
   return (
     <div style={{
-      width:"100%",
+      width:"100vw",
+      display:"flex",
+      flexDirection:"column",
+      alignItems:"center"
 
 }}>
 {/* 
@@ -172,17 +175,12 @@ useEffect(() => {
     }}
 />
 </div>
-<div style={{
-  display:"flex",
-  flexDirection:"column",
-  placeSelf:"",
-  alignSelf:"center",
-  justifySelf:"center",
-  width:"fit-content",
-  alignContent:"center",
-  zIndex:"10"
-}}>
-  <button onClick={()=>{
+
+  <button 
+  style={{
+    width:"200px"
+  }}
+  onClick={()=>{
 getWeatherByLocation()  }}>
     Click to get your Location 
   </button>
@@ -313,7 +311,7 @@ padding:"0"
 </div>
 
   </div>
-)}</div>
+)}
   </div>)
 }
 
