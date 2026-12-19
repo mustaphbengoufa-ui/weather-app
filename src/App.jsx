@@ -145,7 +145,7 @@ useEffect(() => {
 />
 </div> */}
 
-<div style={{ width: '100%', height: '100vh', position: 'absolute',  top:0,right:0}}>
+<div style={{ width: '100%', height: '100vh', position: 'absolute',  top:0,right:0,zIndex:"-1"}}>
     <ParticleRays
     color="#3b82f6"
     particleColor="#06b6d4"
@@ -173,30 +173,21 @@ useEffect(() => {
 />
 </div>
 <div style={{
+  display:"flex",
+  flexDirection:"column",
   placeSelf:"",
   alignSelf:"center",
   justifySelf:"center",
-  width:"100px"
+  width:"fit-content",
+  alignContent:"center",
+  zIndex:"10"
 }}>
   <button onClick={()=>{
 getWeatherByLocation()  }}>
-    click to get location 
+    Click to get your Location 
   </button>
 {loading ? (
-//   <div
-//   style={{
-// margin:"200px"
-// }}>
-//     <Skeleton variant="rectangular"sx={{
-//       width: "350px",
-//   height: "235px",
-//   position: "relative",
-//  background: "radial-gradient(178.94% 106.41% at 26.42% 106.41%, #FFF7B1 0%, rgba(255, 255, 255, 0) 71.88%) , #FFFFFF",
-//   boxShadow:" 0px 155px 62px rgba(0, 0, 0, 0.01), 0px 87px 52px rgba(0, 0, 0, 0.05), 0px 39px 39px rgba(0, 0, 0, 0.09), 0px 10px 21px rgba(0, 0, 0, 0.1), 0px 0px 0px rgba(0, 0, 0, 0.1)",
-//   borderRadius: "23px",
-//   transition: "all 0.8s cubic-bezier(0.15, 0.83, 0.66, 1)",
-//   cursor: "pointer"    }}/>
-//   </div>
+
  <div style={{
 margin:"200px"
 }}>
@@ -250,7 +241,7 @@ margin:"200px"
   justifyContent:"space-between",
   flexDirection:"row",
 }}>
-  <span className="temp">      <Skeleton variant='rectangular' width="50px" height="20px"/>
+  <span className="temp">      <Skeleton variant='rectangular' width="150px" height="100px"/>
 </span>
 
       <Skeleton variant='rectangular' width="100px" height="100px"/>
