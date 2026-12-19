@@ -220,7 +220,6 @@ margin:"200px"
     }}>      <Skeleton variant='rectangular' width="100px" height="20px"/>
 </span></h1>, <br/>
      {/* <CloudIcon />  */}
-      <Skeleton variant='rectangular' width="100px" height="100px"/>
 
     </span>
    
@@ -251,7 +250,8 @@ margin:"200px"
 }}>
   <span className="temp">      <Skeleton variant='rectangular' width="50px" height="20px"/>
 </span>
-      <Skeleton variant='rectangular' width="50px" height="20px"/>
+
+      <Skeleton variant='rectangular' width="100px" height="100px"/>
 
 </div>
 </div>
@@ -300,17 +300,20 @@ margin:"200px"
   </h4>
 </div >
 <div style={{
-  display:"flex",
-  justifyContent:"space-between",
-  flexDirection:"row",
+display:"flex",
+alignItems:"center",
+justifyContent:"space-between",
+padding:"0"
 }}>
-  <span className="temp">{temp}°</span>
+  <h1 className="temp">{temp}°</h1>
 <img
     src={`https://openweathermap.org/img/wn/${icon}@2x.png`}
     alt="weather icon"
     style={{
-      width:"100px",
-      height:"100px",
+      width:"150px",
+      height:"150px",
+      padding:"0",
+
     }}
   />
 </div>
