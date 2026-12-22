@@ -114,11 +114,11 @@ useEffect(() => {
 
   return (
     <div style={{
-      width:"90vw",
+      width:"100%",
       display:"flex",
       flexDirection:"column",
       alignItems:"center",
-      margin:"10px"
+      justifySelf:"center"
 }}>
 
 {/* 
@@ -257,7 +257,8 @@ margin:"200px"
 margin:"200px"
 }}>
 <div className="card" style={{
-  justifySelf:"center"
+  justifySelf:"center",
+  alignSelf:"center"
 }}>
  
 
