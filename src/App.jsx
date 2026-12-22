@@ -10,6 +10,7 @@ import axios, { Axios } from 'axios'
 import CloudIcon from '@mui/icons-material/Cloud';
 import Button from '@mui/material/Button'
 import ParticleRays from './Componenets/ParticleRays';
+import Dialog from '@mui/material/Dialog'
 
   let lat,lon,temp
   let cancelAxios=null 
@@ -113,12 +114,13 @@ useEffect(() => {
 
   return (
     <div style={{
-      width:"100vw",
+      width:"90vw",
       display:"flex",
       flexDirection:"column",
-      alignItems:"center"
-
+      alignItems:"center",
+      margin:"10px"
 }}>
+
 {/* 
 <div style={{ width: '100%', height: '100vh', position: 'absolute',  top:0,right:0}}>
    <ParticleRays

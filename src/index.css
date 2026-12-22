@@ -3,8 +3,8 @@
   margin: 0;
 }
 body{
-  background-image: linear-gradient(to left,#27252C,#202326);
-width: 90vw;
+background-image: linear-gradient(to left,#27252C,#202326);
+width: 80vw;
 height: 90vh;
 }
 .card {
