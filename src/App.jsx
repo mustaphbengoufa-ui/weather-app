@@ -10,8 +10,7 @@ import axios, { Axios } from 'axios'
 import CloudIcon from '@mui/icons-material/Cloud';
 import Button from '@mui/material/Button'
 import ParticleRays from './Componenets/ParticleRays';
-import Dialog from '@mui/material/Dialog'
-
+import LocationPermissionDialog from './Componenets/locationDialogPermietion'
   let lat,lon,temp
   let cancelAxios=null 
 
@@ -69,6 +68,7 @@ useEffect(() => {
             lon,
             units: "metric",
             appid: apiKey,
+            lang: "ar",
           },
           signal: controller.signal,
         })
@@ -111,7 +111,7 @@ useEffect(() => {
   };
 }, []);
 
-
+const [openLocationDialog, setOpenLocationDialog] = useState(false);
   return (
     <div style={{
       width:"100%",
@@ -121,34 +121,16 @@ useEffect(() => {
       justifySelf:"center"
 }}>
 
-{/* 
-<div style={{ width: '100%', height: '100vh', position: 'absolute',  top:0,right:0}}>
-   <ParticleRays
-  color="#3b82f6"
-    particleColor="#06b6d4"
-    angle={0}
-    spread={0.4}
-    particleCount={18000}
-    sparkle={1}
-    rippleStrength={1}
-    intro
-    intensity={1.35}
-    length={1.8}
-    originX={0.5}
-    rayCount={4}
-    particleSize={0.85}
-    speed={1.65}
-    hoverRadius={0.16}
-    rippleSpeed={1}
-    introDuration={1.6}
-    lightMode={false}
-    style={{
-      zIndex:"-1",
-      width:"100%",
-      height:"100vh"
-    }}
+<LocationPermissionDialog
+  open={openLocationDialog}
+  loading={loading}
+  onClose={() => setOpenLocationDialog(false)}
+  onAllow={() => {
+    setOpenLocationDialog(false);
+    getWeatherByLocation();
+  }}
 />
-</div> */}
+
 
 <div style={{ width: '100%', height: '100vh', position: 'absolute',  top:0,right:0,zIndex:"-1"}}>
     <ParticleRays
@@ -315,6 +297,9 @@ padding:"0"
 
   </div>
 )}
+
+
+ 
   </div>)
 }
 
