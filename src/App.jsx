@@ -102,7 +102,7 @@ useEffect(() => {
       enableHighAccuracy: true,
       timeout: 20000,
       maximumAge: 0,
-    }
+    } 
   );
 
   return () => {
@@ -122,7 +122,7 @@ const [openLocationDialog, setOpenLocationDialog] = useState(false);
 }}>
 
 <LocationPermissionDialog
-  open={openLocationDialog}
+  open={loading}
   loading={loading}
   onClose={() => setOpenLocationDialog(false)}
   onAllow={() => {
@@ -160,14 +160,6 @@ const [openLocationDialog, setOpenLocationDialog] = useState(false);
 />
 </div>
 
-  <button 
-  style={{
-    width:"200px"
-  }}
-  onClick={()=>{
-getWeatherByLocation()  }}>
-    Click to get your Location 
-  </button>
 {loading ? (
 
  <div style={{

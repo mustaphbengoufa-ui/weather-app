@@ -13,7 +13,7 @@ function LocationPermissionDialog({ open, onClose, onAllow, loading = false }) {
       open={open}
       onClose={loading ? undefined : onClose}
       PaperProps={{
-        dir: 'rtl',
+        dir: 'ltr',
         sx: {
           backgroundColor: '#0f172a',
           color: '#f8fafc',
@@ -29,14 +29,14 @@ function LocationPermissionDialog({ open, onClose, onAllow, loading = false }) {
         <Stack direction="row" alignItems="center" spacing={1}>
           <LocationOnIcon sx={{ color: '#38bdf8' }} />
           <Typography variant="h6" component="span" sx={{ fontWeight: 700 }}>
-            Sala7iyat al-Mawqi3
+            Location Permission
           </Typography>
         </Stack>
       </DialogTitle>
 
       <DialogContent>
-        <Typography variant="body2" sx={{ color: 'rgba(248, 250, 252, 0.8)', lineHeight: 1.7 }}>
-          Ya7taj at-tatbiq ila al-wosol ila mawqi3ak al-jughrafi li-3ard darajat al-harara w wasf at-taqs fi mintaqtak. Lan yatim hifz al-ihdathiyat ba3d at-talab.
+        <Typography variant="body2" sx={{ color: 'rgba(0, 0, 0, 0.8)', lineHeight: 1.7 }}>
+          This app needs access to your geographic location to show temperature and weather details for your area. Your coordinates are not stored after the request.
         </Typography>
       </DialogContent>
 
@@ -44,9 +44,9 @@ function LocationPermissionDialog({ open, onClose, onAllow, loading = false }) {
         <Button
           onClick={onClose}
           disabled={loading}
-          sx={{ color: 'rgba(248, 250, 252, 0.7)' }}
+          sx={{ color: "#3b82f6" }}
         >
-          Rafd
+          Deny
         </Button>
         <Button
           variant="contained"
@@ -58,7 +58,7 @@ function LocationPermissionDialog({ open, onClose, onAllow, loading = false }) {
             fontWeight: 700,
           }}
         >
-          Samah bi-l-Mawqi3
+          Allow Location
         </Button>
       </DialogActions>
     </Dialog>
